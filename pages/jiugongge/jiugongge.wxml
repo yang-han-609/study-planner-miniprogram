@@ -1,0 +1,14 @@
+<!--pages/jiugongge/jiugongge.wxml-->
+<swiper indicator-dots circular autoplay>
+	<swiper-item wx:for="{{swiperList}}" wx:key="id">
+		<image src="{{item.image}}" />
+	</swiper-item>
+</swiper>
+
+<!-- 九宫格 -->
+<view class="grid-list">
+	<navigator url="/pages/P2/P2?id={{item.id}}&name={{item.name}}" wx:for="{{gridList}}" wx:key="id" class="grid-item">
+		<image src="{{item.icon}}"/>
+		<text>{{item.name}}</text>
+	</navigator>
+</view>

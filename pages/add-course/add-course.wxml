@@ -1,0 +1,69 @@
+<view class="add-page">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">课程名称 *</text>
+      <input class="form-input" placeholder="如：高等数学" value="{{name}}" bindinput="onInputName" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">授课老师</text>
+      <input class="form-input" placeholder="如：张老师" value="{{teacher}}" bindinput="onInputTeacher" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">教室</text>
+      <input class="form-input" placeholder="如：A栋301" value="{{classroom}}" bindinput="onInputClassroom" />
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">上课时间 *</text>
+      <view class="time-row">
+        <picker mode="time" value="{{startTime}}" bindchange="onStartTimeChange">
+          <view class="time-picker">{{startTime}}</view>
+        </picker>
+        <text class="time-sep">至</text>
+        <picker mode="time" value="{{endTime}}" bindchange="onEndTimeChange">
+          <view class="time-picker">{{endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">上课日 *</text>
+      <view class="days-row">
+        <block wx:for="{{weekDays}}" wx:key="value">
+          <view
+            class="day-item {{item.checked ? 'active' : ''}}"
+            data-idx="{{index}}"
+            bindtap="onTapDay"
+          >{{item.label}}</view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label">课程颜色</text>
+      <color-picker selected="{{selectedColor}}" bind:change="onColorChange" />
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">课前提醒</text>
+      <picker mode="selector" range="{{reminderOptions}}" range-key="label" value="{{reminders}}" bindchange="onReminderChange">
+        <view class="picker-value">
+          <block wx:for="{{reminderOptions}}" wx:key="value">
+            <text wx:if="{{item.value === reminders}}">{{item.label}}</text>
+          </block>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="submit-wrap">
+    <button class="submit-btn" bindtap="onSubmit">添加课程</button>
+  </view>
+</view>

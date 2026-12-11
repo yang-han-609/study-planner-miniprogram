@@ -1,0 +1,50 @@
+.course-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.course-color-bar {
+  width: 8rpx;
+  border-radius: 4rpx;
+  margin-right: 24rpx;
+  min-height: 120rpx;
+}
+
+.course-body {
+  flex: 1;
+}
+
+.course-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.course-row {
+  display: flex;
+  align-items: center;
+  margin-top: 10rpx;
+}
+
+.course-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.course-value {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.row-icon {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 8rpx;
+  opacity: 0.6;
+}

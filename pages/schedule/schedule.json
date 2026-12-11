@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "course-card": "/components/course-card/course-card",
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "navigationBarTitleText": "我的课表",
+  "enablePullDownRefresh": true
+}

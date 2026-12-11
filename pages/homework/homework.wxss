@@ -1,0 +1,78 @@
+.homework-page {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+  background: #f5f5f5;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 32rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+}
+
+.tab.active {
+  color: #45B7D1;
+  font-weight: bold;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 6rpx;
+  background: #45B7D1;
+  border-radius: 3rpx;
+}
+
+.tab-count {
+  margin-left: 8rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.homework-list {
+  padding: 32rpx;
+}
+
+.add-btn-wrap {
+  position: fixed;
+  bottom: 40rpx;
+  left: 32rpx;
+  right: 32rpx;
+}
+
+.add-btn {
+  background: #45B7D1;
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 32rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(69, 183, 209, 0.3);
+}
+
+.add-btn::after {
+  border: none;
+}
+
+.add-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 12rpx;
+  vertical-align: middle;
+}

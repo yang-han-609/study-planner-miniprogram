@@ -1,0 +1,11 @@
+/* pages/xialashuxin/xialashuaxin.wxss */
+page{
+	text-align: center;
+}
+
+.num-item{
+	border: 1rpx soild #efefef;
+	line-height: 360rpx;
+	margin: 15rpx;
+	border-radius: 10rpx;
+}

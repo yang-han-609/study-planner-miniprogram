@@ -1,0 +1,6 @@
+<!--pages/xialashuxin/xialashuaxin.wxml-->
+
+<view wx:for="{{colorList}}" wx:key="index"
+class="num-item"	style="background-color: rgba({{item}},0.7);" >
+	{{item}}
+</view>

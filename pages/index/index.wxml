@@ -1,0 +1,75 @@
+<view class="index-page">
+  <view class="greeting-card">
+    <text class="greeting-text">{{greeting}}，同学</text>
+    <text class="greeting-sub">今天也要元气满满地学习哦~</text>
+  </view>
+
+  <swiper
+    class="banner-swiper"
+    indicator-dots="{{true}}"
+    indicator-color="rgba(255,255,255,0.5)"
+    indicator-active-color="#ffffff"
+    autoplay="{{true}}"
+    interval="4000"
+    duration="500"
+    circular="{{true}}"
+  >
+    <block wx:for="{{banners}}" wx:key="id">
+      <swiper-item data-link="{{item.link}}" bindtap="onBannerTap">
+        <view class="banner-item">
+          <image src="{{item.image}}" class="banner-image" mode="aspectFill" />
+          <view class="banner-text">
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-sub">{{item.subTitle}}</text>
+          </view>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="quick-stats">
+    <view class="stat-card" bindtap="onGotoSchedule">
+      <text class="stat-num">{{todayCourses.length}}</text>
+      <text class="stat-label">今日课程</text>
+    </view>
+    <view class="stat-card" bindtap="onGotoHomework">
+      <text class="stat-num">{{todayHomeworkCount}}</text>
+      <text class="stat-label">待完成作业</text>
+    </view>
+    <view class="stat-card" bindtap="onGotoPlanning">
+      <text class="stat-num">{{allPlanningCount}}</text>
+      <text class="stat-label">学习规划</text>
+    </view>
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">今日课程</text>
+    <text class="section-link" bindtap="onGotoSchedule">查看全部 ></text>
+  </view>
+
+  <view class="today-courses" wx:if="{{todayCourses.length > 0}}">
+    <block wx:for="{{todayCourses}}" wx:key="id">
+      <view class="today-course-item" data-id="{{item.id}}" bindtap="onCourseTap">
+        <view class="course-color-bar" style="background: {{item.color}}"></view>
+        <view class="course-info">
+          <text class="course-name">{{item.name}}</text>
+          <view class="course-detail">
+            <image src="/images/common/icon_time.png" class="mini-icon" />
+            <text class="course-time">{{item.startTime}} - {{item.endTime}}</text>
+          </view>
+          <view class="course-detail" wx:if="{{item.classroom}}">
+            <image src="/images/common/icon_location.png" class="mini-icon" />
+            <text class="course-location">{{item.classroom}}</text>
+          </view>
+        </view>
+        <view class="course-arrow">›</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="empty-course" wx:if="{{todayCourses.length === 0}}">
+    <image src="/images/common/empty_schedule.jpg" class="empty-image" />
+    <text class="empty-text">今天没有课程安排</text>
+    <button class="empty-btn" bindtap="onTapAddCourse">添加课程</button>
+  </view>
+</view>

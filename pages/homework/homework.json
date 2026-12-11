@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "homework-item": "/components/homework-item/homework-item",
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "navigationBarTitleText": "作业管理",
+  "enablePullDownRefresh": true
+}

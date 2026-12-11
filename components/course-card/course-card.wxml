@@ -1,0 +1,18 @@
+<view class="course-card">
+  <view class="course-color-bar" style="background: {{course.color || '#45B7D1'}}"></view>
+  <view class="course-body">
+    <text class="course-name">{{course.name}}</text>
+    <view class="course-row" wx:if="{{course.teacher}}">
+      <text class="course-label">授课老师：</text>
+      <text class="course-value">{{course.teacher}}</text>
+    </view>
+    <view class="course-row">
+      <image src="/images/common/icon_time.png" class="row-icon" />
+      <text class="course-value">{{course.startTime}} - {{course.endTime}}</text>
+    </view>
+    <view class="course-row" wx:if="{{course.classroom}}">
+      <image src="/images/common/icon_location.png" class="row-icon" />
+      <text class="course-value">{{course.classroom}}</text>
+    </view>
+  </view>
+</view>

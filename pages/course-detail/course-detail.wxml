@@ -1,0 +1,51 @@
+<view class="detail-page" wx:if="{{course}}">
+  <view class="course-header" style="background: linear-gradient(135deg, {{course.color}} 0%, {{course.color}}dd 100%);">
+    <text class="course-title">{{course.name}}</text>
+    <text class="course-sub">
+      <text wx:if="{{course.teacher}}">{{course.teacher}} · </text>
+      <text wx:if="{{course.classroom}}">{{course.classroom}}</text>
+    </text>
+    <view class="course-time-row">
+      <text class="course-time">{{course.startTime}} - {{course.endTime}}</text>
+    </view>
+    <view class="days-row">
+      <block wx:for="{{dayLabels}}" wx:key="*this">
+        <text class="day-tag">{{item}}</text>
+      </block>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <view class="action-btn" bindtap="onEdit">
+      <text class="action-label">编辑</text>
+    </view>
+    <view class="action-btn danger" bindtap="onDelete">
+      <text class="action-label">删除</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">相关作业 ({{homeworkList.length}})</text>
+      <text class="section-link" bindtap="onAddHomework">+ 添加</text>
+    </view>
+
+    <view wx:if="{{homeworkList.length === 0}}" class="empty-small">
+      <text>暂无作业</text>
+    </view>
+
+    <block wx:for="{{homeworkList}}" wx:key="id">
+      <view class="homework-card {{item.completed ? 'completed' : ''}}">
+        <view class="hw-check" data-id="{{item.id}}" bindtap="onToggleHomework">
+          <view class="check-inner">{{item.completed ? '✓' : ''}}</view>
+        </view>
+        <view class="hw-body">
+          <text class="hw-title {{item.completed ? 'done' : ''}}">{{item.title}}</text>
+          <text class="hw-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          <text class="hw-deadline {{item.daysLeft < 0 ? 'overdue' : ''}}">截止：{{item.deadline}} ({{item.deadlineText}})</text>
+        </view>
+        <view class="hw-delete" data-id="{{item.id}}" bindtap="onDeleteHomework">删除</view>
+      </view>
+    </block>
+  </view>
+</view>

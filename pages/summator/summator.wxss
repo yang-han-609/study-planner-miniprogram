@@ -1,0 +1,10 @@
+/* pages/demo4/demo4.wxss */
+input{
+	width: 80%;
+	height: 50px;
+	border: 2px solid red;
+	margin: 10px auto;
+  font-size: larger;
+	border-radius: 5px;
+	text-align:center ;
+}

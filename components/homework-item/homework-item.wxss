@@ -1,0 +1,99 @@
+.homework-item {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: flex-start;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.homework-item.completed {
+  opacity: 0.6;
+}
+
+.check-box {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #ccc;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6rpx;
+  flex-shrink: 0;
+}
+
+.check-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.homework-item.completed .check-box {
+  background: #45B7D1;
+  border-color: #45B7D1;
+}
+
+.homework-body {
+  flex: 1;
+}
+
+.homework-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.homework-title.done {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.homework-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+  flex-wrap: wrap;
+}
+
+.meta-tag {
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  opacity: 0.8;
+}
+
+.meta-text {
+  font-size: 22rpx;
+  color: #fff;
+}
+
+.meta-deadline {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.meta-deadline.overdue {
+  color: #ff6b6b;
+}
+
+.homework-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.delete-btn {
+  padding: 10rpx;
+  margin-left: 8rpx;
+}
+
+.delete-icon {
+  width: 36rpx;
+  height: 36rpx;
+  opacity: 0.5;
+}

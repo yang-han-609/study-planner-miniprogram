@@ -1,0 +1,42 @@
+<view class="schedule-page">
+  <view class="day-tabs">
+    <block wx:for="{{dayTabs}}" wx:key="*this">
+      <view
+        class="day-tab {{activeDay === item ? 'active' : ''}}"
+        data-day="{{item}}"
+        bindtap="onTapDay"
+      >
+      <text>{{weekDays[item]}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="schedule-header">
+    <text class="header-title">{{weekDays[activeDay]}} · 共 {{coursesByDay.length}} 节</text>
+  </view>
+
+  <view class="schedule-list" wx:if="{{coursesByDay.length > 0}}">
+    <block wx:for="{{coursesByDay}}" wx:key="id">
+      <course-card
+        course="{{item}}"
+        bindtap="onTapCourse"
+        data-id="{{item.id}}"
+      />
+    </block>
+  </view>
+
+  <empty-state
+    wx:if="{{coursesByDay.length === 0}}"
+    image="/images/common/empty_schedule.jpg"
+    text="今天没有课程，点击下方按钮添加吧~"
+    button-text="添加课程"
+    bind:onbutton="onTapAdd"
+  />
+
+  <view class="add-btn-wrap">
+    <button class="add-btn" bindtap="onTapAdd">
+      <image src="/images/common/icon_add.png" class="add-icon" />
+      <text>添加课程</text>
+    </button>
+  </view>
+</view>

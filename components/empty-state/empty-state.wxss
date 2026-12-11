@@ -1,0 +1,33 @@
+.empty-state {
+  padding: 80rpx 32rpx;
+  text-align: center;
+}
+
+.empty-image {
+  display: block;
+  width: 360rpx;
+  height: 360rpx;
+  margin: 0 auto 24rpx;
+}
+
+.empty-text {
+  display: block;
+  color: #999;
+  font-size: 28rpx;
+  margin-bottom: 32rpx;
+}
+
+.empty-btn {
+  background: #45B7D1;
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  padding: 0 60rpx;
+  display: inline-block;
+  height: 80rpx;
+  line-height: 80rpx;
+}
+
+.empty-btn::after {
+  border: none;
+}

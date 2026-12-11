@@ -1,0 +1,10 @@
+<view class="color-picker">
+  <block wx:for="{{colors}}" wx:key="*this">
+    <view
+      class="color-item {{selected === item ? 'active' : ''}}"
+      style="background: {{item}}"
+      data-color="{{item}}"
+      bindtap="onSelect"
+    ></view>
+  </block>
+</view>

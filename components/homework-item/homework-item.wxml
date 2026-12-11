@@ -1,0 +1,18 @@
+<view class="homework-item {{item.completed ? 'completed' : ''}}">
+  <view class="check-box" catchtap="onToggle" data-id="{{item.id}}">
+    <image wx:if="{{item.completed}}" src="/images/common/icon_check.png" class="check-icon" />
+  </view>
+  <view class="homework-body">
+    <text class="homework-title {{item.completed ? 'done' : ''}}">{{item.title}}</text>
+    <view class="homework-meta">
+      <view class="meta-tag" style="background: {{item.courseColor || '#45B7D1'}}">
+        <text class="meta-text">{{item.courseName}}</text>
+      </view>
+      <text class="meta-deadline {{item.daysLeft < 0 ? 'overdue' : ''}}">{{item.deadlineText}}</text>
+    </view>
+    <text class="homework-desc" wx:if="{{item.description}}">{{item.description}}</text>
+  </view>
+  <view class="delete-btn" catchtap="onDelete" data-id="{{item.id}}">
+    <image src="/images/common/icon_delete.png" class="delete-icon" />
+  </view>
+</view>

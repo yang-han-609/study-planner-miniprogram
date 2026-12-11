@@ -1,0 +1,14 @@
+<view wx:for="{{goodList}}" wx:key="id" class="shop-item">
+<view class="thumb">
+<image src="{{item.images[0]}}" mode=""/>
+</view>
+
+<view class="info">
+	<text class="shop-title">{{item.name}}</text>
+	<text>电话：{{tool1.splitPhone(item.phone)}}</text>
+	<text>地址：{{item.address}}</text>
+	<text>营业时间：{{item.businessHours}}</text>
+</view>
+</view>
+
+<wxs src="/utils/tool1.wxs" module="tool1"/>

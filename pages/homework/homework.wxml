@@ -1,0 +1,39 @@
+<view class="homework-page">
+  <view class="tabs">
+    <block wx:for="{{tabs}}" wx:key="*this">
+      <view
+        class="tab {{activeTab === index ? 'active' : ''}}"
+        data-idx="{{index}}"
+        bindtap="onTapTab"
+      >
+        <text>{{item}}</text>
+        <text class="tab-count">{{index === 0 ? pendingList.length : completedList.length}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="homework-list" wx:if="{{displayList.length > 0}}">
+    <block wx:for="{{displayList}}" wx:key="id">
+      <homework-item
+        item="{{item}}"
+        bind:togglecomplete="onToggleComplete"
+        bind:delete="onDelete"
+      />
+    </block>
+  </view>
+
+  <empty-state
+    wx:if="{{displayList.length === 0}}"
+    image="/images/common/empty_homework.jpg"
+    text="{{activeTab === 0 ? '暂无待完成作业' : '暂无已完成作业'}}"
+    button-text="添加作业"
+    bind:onbutton="onTapAdd"
+  />
+
+  <view class="add-btn-wrap">
+    <button class="add-btn" bindtap="onTapAdd">
+      <image src="/images/common/icon_add.png" class="add-icon" />
+      <text>添加作业</text>
+    </button>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+<!--pages/demo4/demo4.wxml-->
+<view style="width: 99%; height: 300px;  border: 1px solid burlywood; border-radius: 10px;">
+<input type="text" placeholder="请输入第一个值" bindinput="getNum1"/>
+<input type="text" placeholder="请输入第二个值" bindinput="getNum2"/>
+<button type="primary" 
+
+bind:tap="addSum">求和</button>
+<text>求和的结果是：{{sum}}</text>
+
+<button type="primary" bind:tap="compareResult">比大小</button>
+<text>比较大小的结果是：{{result}}</text>
+</view>
+

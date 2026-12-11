@@ -1,0 +1,45 @@
+<view class="planning-card {{item.isFixed ? 'fixed-card' : ''}}" catchtap="onTapCard">
+  <view wx:if="{{item.isFixed}}" class="fixed-content">
+    <view class="fixed-icon">{{item.icon}}</view>
+    <view class="fixed-info">
+      <text class="fixed-title">{{item.title}}</text>
+      <text class="fixed-desc">{{item.desc}}</text>
+    </view>
+    <text class="fixed-arrow">›</text>
+  </view>
+
+  <view wx:else>
+    <view class="planning-header">
+      <view class="planning-title-wrap">
+        <text class="planning-title">{{item.title}}</text>
+        <view class="status-tag {{item.status === 'completed' ? 'status-done' : item.status === 'in_progress' ? 'status-progress' : 'status-pending'}}">
+          {{item.statusLabel}}
+        </view>
+      </view>
+      <view class="delete-btn" catchtap="onDelete" data-id="{{item.id}}">
+        <image src="/images/common/icon_delete.png" class="delete-icon" />
+      </view>
+    </view>
+    <view class="planning-progress">
+      <view class="progress-bar-bg">
+        <view class="progress-bar-fill" style="width: {{item.progress}}\%"></view>
+      </view>
+      <text class="progress-text">{{item.progress}}%</text>
+    </view>
+    <slider
+      min="0"
+      max="100"
+      step="5"
+      value="{{item.progress}}"
+      activeColor="#45B7D1"
+      backgroundColor="#e0e0e0"
+      block-size="20"
+      data-id="{{item.id}}"
+      bindchange="onProgressChange"
+    />
+    <view class="planning-footer">
+      <text class="target-text">目标日期：{{item.target}}</text>
+      <text class="days-text">{{item.daysLeftText}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "planning-card": "/components/planning-card/planning-card",
+    "empty-state": "/components/empty-state/empty-state"
+  },
+  "navigationBarTitleText": "学习规划",
+  "enablePullDownRefresh": true
+}

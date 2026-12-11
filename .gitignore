@@ -1,0 +1,18 @@
+# 依赖（小程序运行时不需要，构建 npm 后可删除）
+node_modules/
+
+# 开发者工具本地配置与临时目录
+project.private.config.json
+.uploads/
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 日志
+*.log
+
+# 说明：miniprogram_npm/ 需要随项目提交，否则导入后组件无法使用

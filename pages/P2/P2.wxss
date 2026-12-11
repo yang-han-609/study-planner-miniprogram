@@ -1,0 +1,21 @@
+.shop-item{
+	display: flex;
+	border: 1rpx solid #efefef;
+	padding: 15rpx;
+}
+.thumb image{
+	width: 249rpx;
+	height: 249rpx;
+	display: block;
+}
+
+.info{
+	display: flex;
+	flex-direction: column; 
+	justify-content: space-around;
+	font-size: 25rpx;
+}
+
+.shop-title{
+	font-weight: bold;
+}
